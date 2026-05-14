@@ -1,0 +1,75 @@
+<section class="custom">
+	<div class="custom__grid" aria-hidden="true"></div>
+
+	<div class="custom__frame">
+		<header class="custom__header">
+			<p class="custom__brand">Future ME</p>
+		</header>
+
+		<div class="custom__content">
+			<section class="custom__intro" aria-labelledby="custom-title">
+				<h1 class="custom__title" id="custom-title">Хочеш додати власну ідею?</h1>
+				<p class="custom__description">
+					Можеш коротко описати, що саме ти робиш у майбутньому України.
+				</p>
+			</section>
+
+			<section class="custom__workspace" aria-label="Власна ідея для результату">
+				<label class="custom__field">
+					<span class="custom__field-label">Необов'язково</span>
+					<textarea
+						class="custom__textarea theme-focus"
+						[maxLength]="customIdeaLimit"
+						[placeholder]="'Наприклад: я створюю технологію, яка допомагає відбудовувати міста'"
+						[value]="customIdea()"
+						(input)="updateCustomIdea($event)"
+					></textarea>
+				</label>
+
+				<div class="custom__meta">
+					<p class="custom__hint">Коротка деталь зробить результат точнішим.</p>
+					<p class="custom__counter" aria-live="polite">{{ customIdea().length }}/{{ customIdeaLimit }}</p>
+				</div>
+
+				<div class="custom__chips" aria-label="Приклади ідей">
+					@for (idea of ideaExamples; track idea) {
+						<button
+							class="custom__chip theme-interactive theme-focus"
+							type="button"
+							(click)="useIdeaExample(idea)"
+						>
+							{{ idea }}
+						</button>
+					}
+				</div>
+			</section>
+		</div>
+
+		<nav class="custom__actions" aria-label="Дії сторінки">
+			<a class="custom__back theme-interactive theme-focus" routerLink="/style">Назад</a>
+
+			<div class="custom__primary-actions">
+				<button
+					class="custom__skip theme-interactive theme-focus"
+					type="button"
+					[disabled]="submitting()"
+					(click)="generate(false)"
+				>
+					Пропустити
+				</button>
+				<button
+					class="custom__cta theme-interactive theme-focus"
+					type="button"
+					[disabled]="submitting()"
+					(click)="generate(true)"
+				>
+					@if (submitting()) {
+						Надсилаємо...
+					} @else {
+						Продовжити
+					}
+				</button>
+			</div>
+		</nav>
+	</div>
+</section>

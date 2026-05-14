@@ -1,0 +1,88 @@
+<section class="photo">
+	<div class="photo__grid" aria-hidden="true"></div>
+
+	<div class="photo__frame">
+		<header class="photo__header">
+			<p class="photo__brand">Future ME</p>
+		</header>
+
+		<div class="photo__content">
+			<section class="photo__intro" aria-labelledby="photo-title">
+				<h1 class="photo__title" id="photo-title">Додай своє фото</h1>
+				<p class="photo__description">
+					Обери фото з пристрою або зроби нове, щоб побачити себе в майбутньому України.
+				</p>
+			</section>
+
+			<section class="photo__workspace" aria-label="Додавання фото">
+				@if (selectedPhoto(); as preview) {
+					<article class="photo__preview">
+						<img class="photo__preview-image" [src]="preview" [alt]="'Попередній перегляд фото ' + photoName()" />
+
+						<div class="photo__preview-meta">
+							<p class="photo__preview-label">Фото вибрано</p>
+							<p class="photo__preview-name">{{ photoName() }}</p>
+						</div>
+
+						<div class="photo__preview-actions">
+							<label class="photo__change theme-interactive theme-focus">
+								<input
+									class="photo__file-input"
+									type="file"
+									accept="image/jpeg,image/png,image/webp"
+									(change)="onFileSelected($event)"
+								/>
+								<span>Змінити фото</span>
+							</label>
+							<a class="photo__inline-cta theme-interactive theme-focus" routerLink="/role">Продовжити</a>
+						</div>
+					</article>
+				} @else {
+					<label
+						class="photo__dropzone theme-interactive theme-focus"
+						(dragover)="allowDrop($event)"
+						(drop)="onDrop($event)"
+					>
+						<input
+							class="photo__file-input"
+							type="file"
+							accept="image/jpeg,image/png,image/webp"
+							(change)="onFileSelected($event)"
+						/>
+						<span class="material-symbols-outlined photo__dropzone-icon" aria-hidden="true">add_photo_alternate</span>
+						<span class="photo__dropzone-title">Завантаж фото</span>
+						<span class="photo__dropzone-format">JPG, PNG або WEBP</span>
+						<span class="photo__dropzone-note">Краще використати портретне фото з обличчям</span>
+					</label>
+				}
+
+				<div class="photo__side">
+					<button class="photo__camera theme-interactive theme-focus" type="button" disabled>
+						<span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
+						<span>Зробити фото</span>
+					</button>
+
+					<div class="photo__trust">
+						<span class="material-symbols-outlined photo__trust-icon" aria-hidden="true">shield_lock</span>
+						<p>
+							Фото використовується лише для створення результату.
+							<a class="photo__privacy-link theme-interactive theme-focus" routerLink="/privacy">Приватність</a>
+						</p>
+					</div>
+
+					<p class="photo__feedback" aria-live="polite">{{ feedback() }}</p>
+				</div>
+			</section>
+		</div>
+
+		<nav class="photo__actions" aria-label="Дії сторінки">
+			<a class="photo__back theme-interactive theme-focus" routerLink="/start">Назад</a>
+
+			@if (selectedPhoto()) {
+				<a class="photo__cta theme-interactive theme-focus" routerLink="/role">Продовжити</a>
+			} @else {
+				<button class="photo__cta photo__cta--disabled" type="button" disabled>Продовжити</button>
+			}
+		</nav>
+	</div>
+</section>

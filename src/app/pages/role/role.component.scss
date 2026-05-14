@@ -1,0 +1,318 @@
+:host {
+	display: block;
+	color: var(--c-text);
+}
+
+.role {
+	position: relative;
+	height: calc(100svh - 5rem);
+	overflow: hidden;
+	background:
+		linear-gradient(135deg, color-mix(in srgb, var(--c-primary) 18%, transparent), transparent 48%),
+		linear-gradient(
+			180deg,
+			color-mix(in srgb, var(--c-bg-secondary) 94%, transparent),
+			var(--c-bg-primary)
+		);
+}
+
+.role__grid {
+	position: absolute;
+	inset: 0;
+	background-image:
+		linear-gradient(color-mix(in srgb, var(--c-border) 44%, transparent) 1px, transparent 1px),
+		linear-gradient(90deg, color-mix(in srgb, var(--c-border) 44%, transparent) 1px, transparent 1px);
+	background-size: 52px 52px;
+	mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.92), transparent 92%);
+	pointer-events: none;
+}
+
+.role__frame {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	height: 100%;
+	max-width: min(var(--container), 76rem);
+	margin: 0 auto;
+	padding: clamp(1rem, 2vw, 1.5rem);
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	gap: clamp(0.8rem, 2vh, 1rem);
+}
+
+.role__brand,
+.role__description,
+.role__custom-counter {
+	margin: 0;
+}
+
+.role__brand {
+	color: var(--c-text-strong);
+}
+
+.role__content {
+	display: grid;
+	min-height: 0;
+	grid-template-rows: auto minmax(0, 1fr);
+	gap: clamp(0.8rem, 2vh, 1rem);
+}
+
+.role__intro {
+	display: grid;
+	max-width: 52rem;
+	gap: 0.65rem;
+}
+
+.role__title {
+	margin: 0;
+	color: var(--c-text-strong);
+	font-size: clamp(2rem, 4.4vw, 4rem);
+	font-weight: 700;
+	line-height: 0.98;
+	letter-spacing: 0;
+}
+
+.role__description {
+	max-width: 44rem;
+	color: var(--c-text);
+	font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+	line-height: 1.5;
+}
+
+.role__selector {
+	display: grid;
+	min-height: 0;
+	grid-template-rows: minmax(0, 1fr) auto;
+	gap: 0.8rem;
+}
+
+.role__options {
+	display: grid;
+	min-height: 0;
+	align-content: start;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.7rem;
+	overflow-y: auto;
+	padding-right: 0.35rem;
+	scrollbar-gutter: stable;
+	overscroll-behavior: contain;
+	-webkit-overflow-scrolling: touch;
+}
+
+.role__option {
+	display: grid;
+	min-height: 5.35rem;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 0.8rem;
+	border: 1px solid color-mix(in srgb, var(--c-border) 82%, transparent);
+	border-radius: calc(var(--radius-card) * 1.3);
+	padding: 0.85rem 0.9rem;
+	background: color-mix(in srgb, var(--c-bg-secondary) 82%, transparent);
+	color: var(--c-text-strong);
+	text-align: left;
+}
+
+.role__option:hover,
+.role__custom-toggle:hover {
+	border-color: color-mix(in srgb, var(--c-primary) 58%, var(--c-border));
+	background: color-mix(in srgb, var(--c-bg-secondary) 90%, transparent);
+}
+
+.role__option--selected,
+.role__custom-toggle--selected {
+	border-color: color-mix(in srgb, var(--c-primary) 72%, var(--c-border));
+	background:
+		linear-gradient(135deg, color-mix(in srgb, var(--c-primary) 20%, transparent), transparent 70%),
+		color-mix(in srgb, var(--c-bg-secondary) 94%, transparent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-primary) 24%, transparent);
+}
+
+.role__option-icon {
+	display: inline-flex;
+	height: 2.5rem;
+	width: 2.5rem;
+	align-items: center;
+	justify-content: center;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--c-primary) 18%, transparent);
+	color: var(--c-primary);
+	font-size: 1.35rem;
+}
+
+.role__option-copy {
+	display: grid;
+	min-width: 0;
+	gap: 0.22rem;
+}
+
+.role__option-title {
+	font-size: 0.98rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.role__option-description,
+.role__custom-label,
+.role__custom-counter {
+	color: var(--c-text-muted);
+	font-size: 0.84rem;
+	line-height: 1.35;
+}
+
+.role__custom {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: end;
+	gap: 0.7rem;
+}
+
+.role__custom-toggle,
+.role__back,
+.role__cta {
+	display: inline-flex;
+	min-height: 3rem;
+	align-items: center;
+	justify-content: center;
+	border-radius: 999px;
+	padding: 0.8rem 1.15rem;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.role__custom-toggle,
+.role__back {
+	border: 1px solid color-mix(in srgb, var(--c-border) 84%, transparent);
+	background: color-mix(in srgb, var(--c-bg-primary) 78%, transparent);
+	color: var(--c-text-strong);
+}
+
+.role__custom-field {
+	display: grid;
+	gap: 0.35rem;
+}
+
+.role__custom-input {
+	min-height: 3rem;
+	width: 100%;
+	border: 1px solid color-mix(in srgb, var(--c-border) 84%, transparent);
+	border-radius: 999px;
+	padding: 0.8rem 1rem;
+	background: color-mix(in srgb, var(--c-bg-primary) 82%, transparent);
+	color: var(--c-text-strong);
+	font: inherit;
+}
+
+.role__custom-counter {
+	align-self: end;
+	padding-bottom: 0.85rem;
+	white-space: nowrap;
+}
+
+.role__actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.8rem;
+}
+
+.role__back {
+	min-width: 7rem;
+}
+
+.role__cta {
+	min-width: 10rem;
+	border: 0;
+	background: var(--c-primary);
+	color: #fff;
+	box-shadow: 0 1rem 2.5rem color-mix(in srgb, var(--c-primary) 32%, transparent);
+}
+
+.role__cta--disabled {
+	opacity: 0.58;
+	box-shadow: none;
+	cursor: not-allowed;
+}
+
+@media (max-width: 860px) {
+	.role__options {
+		grid-template-columns: 1fr;
+	}
+
+	.role__custom {
+		grid-template-columns: 1fr auto;
+	}
+
+	.role__custom-field {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 640px) {
+	.role {
+		height: auto;
+		min-height: calc(100svh - 5rem);
+		overflow-x: hidden;
+		overflow-y: auto;
+	}
+
+	.role__frame {
+		height: auto;
+		min-height: calc(100svh - 5rem);
+	}
+
+	.role__frame {
+		padding: 1rem;
+		gap: 0.75rem;
+	}
+
+	.role__title {
+		font-size: clamp(1.9rem, 7vw, 2.9rem);
+	}
+
+	.role__description {
+		line-height: 1.42;
+	}
+
+	.role__option {
+		min-height: 4.9rem;
+		padding: 0.78rem;
+	}
+
+	.role__options {
+		max-height: min(44svh, 24rem);
+	}
+
+	.role__custom {
+		grid-template-columns: 1fr;
+	}
+
+	.role__custom-counter {
+		padding-bottom: 0;
+	}
+
+	.role__back,
+	.role__cta,
+	.role__custom-toggle {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+}
+
+@media (max-height: 760px) {
+	.role__frame {
+		padding-block: 0.85rem;
+	}
+
+	.role__title {
+		font-size: clamp(1.8rem, 4vw, 3.25rem);
+	}
+
+	.role__description {
+		font-size: 0.95rem;
+	}
+
+	.role__option {
+		min-height: 4.65rem;
+		padding-block: 0.7rem;
+	}
+}

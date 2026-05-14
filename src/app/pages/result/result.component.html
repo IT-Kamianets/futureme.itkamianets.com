@@ -1,0 +1,106 @@
+<section class="result">
+	<div class="result__grid" aria-hidden="true"></div>
+
+	<div class="result__frame">
+		<header class="result__header">
+			<p class="result__brand">Future ME</p>
+		</header>
+
+		@switch (result().status) {
+			@case ('loading') {
+				<section class="result__state result__state--loading" aria-labelledby="result-loading-title">
+					<div class="result__copy">
+						<h1 class="result__title" id="result-loading-title">Створюємо твій образ майбутнього</h1>
+						<p class="result__description">Зачекай кілька секунд - ми готуємо результат.</p>
+					</div>
+
+					<div class="result__workspace result__workspace--loading">
+						<div class="result__loader" aria-hidden="true">
+							<span></span>
+							<span></span>
+							<span></span>
+						</div>
+
+						<section class="result__summary" aria-label="Обрані параметри">
+							@for (item of result().summary; track item.label) {
+								<article class="result__summary-item">
+									<p class="result__summary-label">{{ item.label }}</p>
+									<p class="result__summary-value">{{ item.value }}</p>
+								</article>
+							}
+						</section>
+					</div>
+				</section>
+			}
+
+			@case ('success') {
+				<section class="result__state result__state--success" aria-labelledby="result-success-title">
+					<div class="result__copy">
+						<h1 class="result__title" id="result-success-title">Ось твій образ у майбутньому України</h1>
+					</div>
+
+					<div class="result__showcase">
+						<figure class="result__preview">
+							<img class="result__preview-image" [src]="result().imageSrc" [alt]="result().imageAlt" />
+						</figure>
+
+						<aside class="result__details" aria-label="Деталі результату">
+							<p class="result__role-label">Обрана роль</p>
+							<h2 class="result__role-title">{{ result().roleTitle }}</h2>
+							<p class="result__quote">А що, якщо саме ти станеш людиною, яка змінить Україну?</p>
+
+							<section class="result__summary result__summary--compact" aria-label="Обрані параметри">
+								@for (item of result().summary; track item.label) {
+									<article class="result__summary-item">
+										<p class="result__summary-label">{{ item.label }}</p>
+										<p class="result__summary-value">{{ item.value }}</p>
+									</article>
+								}
+							</section>
+						</aside>
+					</div>
+				</section>
+			}
+
+			@case ('error') {
+				<section class="result__state result__state--error" aria-labelledby="result-error-title">
+					<div class="result__copy">
+						<h1 class="result__title" id="result-error-title">Не вдалося створити результат</h1>
+						<p class="result__description">Спробуй ще раз або зміни фото чи параметри.</p>
+					</div>
+
+					<div class="result__error-panel">
+						<span class="material-symbols-outlined result__error-icon" aria-hidden="true">error</span>
+						<p>Спробуй ще раз або повернись назад, щоб змінити вибір.</p>
+					</div>
+				</section>
+			}
+		}
+
+		<nav class="result__actions" aria-label="Дії сторінки">
+			<a class="result__back theme-interactive theme-focus" routerLink="/custom">Назад</a>
+
+			@if (result().status === 'success') {
+				<div class="result__primary-actions">
+					<a class="result__action result__action--ghost theme-interactive theme-focus" [href]="result().imageSrc" download>
+						Завантажити
+					</a>
+					<a class="result__action theme-interactive theme-focus" routerLink="/photo">Створити ще раз</a>
+					<button class="result__action result__action--secondary theme-interactive theme-focus" type="button" (click)="shareResult()">
+						Поділитись
+					</button>
+				</div>
+			} @else if (result().status === 'error') {
+				<div class="result__primary-actions">
+					<a class="result__action theme-interactive theme-focus" routerLink="/result/new">Спробувати ще раз</a>
+				</div>
+			} @else {
+				<div class="result__primary-actions" aria-hidden="true"></div>
+			}
+		</nav>
+
+		@if (shareFeedback()) {
+			<p class="result__feedback" aria-live="polite">{{ shareFeedback() }}</p>
+		}
+	</div>
+</section>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <title>Future ME | Побач себе в майбутньому України</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      try {
+        const storedMode = localStorage.getItem('app-mode');
+        const preferredMode =
+          storedMode === 'dark' || storedMode === 'light'
+            ? storedMode
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.setAttribute('data-mode', preferredMode);
+      } catch {}
+    </script>
+
+    <meta
+      name="description"
+      content="Future ME — інтерактивна AI-платформа, де ти можеш побачити себе в ролі людини, яка змінює Україну: науковця, лікаря, дипломата, IT-розробника, архітектора нових міст або творця нової енергетики."
+    />
+    <meta
+      name="keywords"
+      content="Future ME, майбутнє України, AI фото, штучний інтелект, інтерактивна платформа, українська мрія, Україна 2045, роль майбутнього, освітній проєкт, виставкова інсталяція"
+    />
+    <meta name="author" content="Future ME" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+
+    <meta itemprop="name" content="Future ME" />
+    <meta
+      itemprop="description"
+      content="Future ME — інтерактивна AI-платформа, де людина бачить себе в ролі тих, хто створює сильну, сучасну й омріяну Україну."
+    />
+    <meta itemprop="image" content="https://futureme.itkamianets.com/logo.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Future ME" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:url" content="https://futureme.itkamianets.com" />
+    <meta
+      property="og:title"
+      content="Future ME | Побач себе в майбутньому України"
+    />
+    <meta
+      property="og:description"
+      content="Завантаж фото, обери роль майбутнього та побач себе серед тих, хто створює сильну, сучасну й омріяну Україну."
+    />
+    <meta property="og:image" content="https://futureme.itkamianets.com/logo.png" />
+    <meta
+      property="og:image:alt"
+      content="Future ME — інтерактивна AI-платформа про майбутнє України"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Future ME | Побач себе в майбутньому України"
+    />
+    <meta
+      name="twitter:description"
+      content="Завантаж фото, обери роль майбутнього та побач себе серед тих, хто створює сильну, сучасну й омріяну Україну."
+    />
+    <meta name="twitter:image" content="https://futureme.itkamianets.com/logo.png" />
+    <meta name="twitter:image:src" content="https://futureme.itkamianets.com/logo.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Future ME — інтерактивна AI-платформа про майбутнє України"
+    />
+
+    <link rel="canonical" href="https://futureme.itkamianets.com/" />
+    <link rel="icon" type="image/x-icon" href="favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

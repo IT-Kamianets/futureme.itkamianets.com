@@ -1,0 +1,73 @@
+<section class="style">
+	<div class="style__grid" aria-hidden="true"></div>
+
+	<div class="style__frame">
+		<header class="style__header">
+			<p class="style__brand">Future ME</p>
+		</header>
+
+		<div class="style__content">
+			<section class="style__intro" aria-labelledby="style-title">
+				<h1 class="style__title" id="style-title">Яким має бути твій образ?</h1>
+				<p class="style__description">Обери настрій і візуальний стиль майбутнього результату.</p>
+			</section>
+
+			<section class="style__selector" aria-label="Вибір стилю майбутнього образу">
+				<div class="style__options" role="list">
+					@for (style of styles; track style.id) {
+						<button
+							class="style__option theme-interactive theme-focus"
+							type="button"
+							role="listitem"
+							[class.style__option--selected]="selectedStyleId() === style.id"
+							[attr.aria-pressed]="selectedStyleId() === style.id"
+							(click)="selectStyle(style.id)"
+						>
+							<span class="material-symbols-outlined style__option-icon" aria-hidden="true">{{ style.icon }}</span>
+							<span class="style__option-copy">
+								<span class="style__option-title">{{ style.title }}</span>
+								<span class="style__option-description">{{ style.description }}</span>
+							</span>
+						</button>
+					}
+				</div>
+
+				<div class="style__custom">
+					<button
+						class="style__custom-toggle theme-interactive theme-focus"
+						type="button"
+						[class.style__custom-toggle--selected]="customStyleSelected()"
+						[attr.aria-pressed]="customStyleSelected()"
+						(click)="selectCustomStyle()"
+					>
+						Інший стиль
+					</button>
+
+					@if (customStyleSelected()) {
+						<label class="style__custom-field">
+							<span class="style__custom-label">Опиши стиль або настрій</span>
+							<input
+								class="style__custom-input theme-focus"
+								type="text"
+								[maxLength]="customStyleLimit"
+								[value]="customStyleText()"
+								(input)="updateCustomStyle($event)"
+							/>
+						</label>
+						<p class="style__custom-counter">{{ customStyleText().length }}/{{ customStyleLimit }}</p>
+					}
+				</div>
+			</section>
+		</div>
+
+		<nav class="style__actions" aria-label="Дії сторінки">
+			<a class="style__back theme-interactive theme-focus" routerLink="/scene">Назад</a>
+
+			@if (canContinue()) {
+				<a class="style__cta theme-interactive theme-focus" routerLink="/custom">Продовжити</a>
+			} @else {
+				<button class="style__cta style__cta--disabled" type="button" disabled>Продовжити</button>
+			}
+		</nav>
+	</div>
+</section>

@@ -1,0 +1,73 @@
+<section class="scene">
+	<div class="scene__grid" aria-hidden="true"></div>
+
+	<div class="scene__frame">
+		<header class="scene__header">
+			<p class="scene__brand">Future ME</p>
+		</header>
+
+		<div class="scene__content">
+			<section class="scene__intro" aria-labelledby="scene-title">
+				<h1 class="scene__title" id="scene-title">Де відбувається твоє майбутнє?</h1>
+				<p class="scene__description">Обери сцену, яка найкраще підходить до твоєї ролі.</p>
+			</section>
+
+			<section class="scene__selector" aria-label="Вибір сцени майбутнього">
+				<div class="scene__options" role="list">
+					@for (scene of scenes; track scene.id) {
+						<button
+							class="scene__option theme-interactive theme-focus"
+							type="button"
+							role="listitem"
+							[class.scene__option--selected]="selectedSceneId() === scene.id"
+							[attr.aria-pressed]="selectedSceneId() === scene.id"
+							(click)="selectScene(scene.id)"
+						>
+							<span class="material-symbols-outlined scene__option-icon" aria-hidden="true">{{ scene.icon }}</span>
+							<span class="scene__option-copy">
+								<span class="scene__option-title">{{ scene.title }}</span>
+								<span class="scene__option-description">{{ scene.description }}</span>
+							</span>
+						</button>
+					}
+				</div>
+
+				<div class="scene__custom">
+					<button
+						class="scene__custom-toggle theme-interactive theme-focus"
+						type="button"
+						[class.scene__custom-toggle--selected]="customSceneSelected()"
+						[attr.aria-pressed]="customSceneSelected()"
+						(click)="selectCustomScene()"
+					>
+						Інша сцена
+					</button>
+
+					@if (customSceneSelected()) {
+						<label class="scene__custom-field">
+							<span class="scene__custom-label">Опиши свою сцену майбутнього</span>
+							<input
+								class="scene__custom-input theme-focus"
+								type="text"
+								[maxLength]="customSceneLimit"
+								[value]="customSceneText()"
+								(input)="updateCustomScene($event)"
+							/>
+						</label>
+						<p class="scene__custom-counter">{{ customSceneText().length }}/{{ customSceneLimit }}</p>
+					}
+				</div>
+			</section>
+		</div>
+
+		<nav class="scene__actions" aria-label="Дії сторінки">
+			<a class="scene__back theme-interactive theme-focus" routerLink="/role">Назад</a>
+
+			@if (canContinue()) {
+				<a class="scene__cta theme-interactive theme-focus" routerLink="/style">Продовжити</a>
+			} @else {
+				<button class="scene__cta scene__cta--disabled" type="button" disabled>Продовжити</button>
+			}
+		</nav>
+	</div>
+</section>

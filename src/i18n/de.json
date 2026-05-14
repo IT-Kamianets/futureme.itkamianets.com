@@ -1,0 +1,17 @@
+{
+	"Go to homepage": "Zur Startseite",
+	"Switch to dark mode": "In den Dunkelmodus wechseln",
+	"Switch to light mode": "In den Hellmodus wechseln",
+	"Open language menu": "Sprachmenü öffnen",
+	"Switch language to": "Sprache umstellen auf",
+	"Bootstrap, company, language": "Bootstrap, Unternehmen, Sprache",
+	"Company profile is ready for bootstrap data.": "Das Unternehmensprofil ist für Bootstrap-Daten bereit.",
+	"This starter now keeps only the core runtime pieces: app bootstrap, company state, and multilingual switching. The rest of the demo feature surface has been removed.": "Dieser Starter enthält jetzt nur noch die wichtigsten Laufzeitteile: App-Bootstrap, Unternehmensstatus und mehrsprachige Umschaltung. Die übrigen Demo-Funktionen wurden entfernt.",
+	"SSR-safe bootstrap": "SSR-sicherer Bootstrap",
+	"Company signal state": "Unternehmensstatus mit Signals",
+	"Language switching": "Sprachumschaltung",
+	"Company bootstrap state": "Bootstrap-Status des Unternehmens",
+	"Company name": "Unternehmensname",
+	"Using environment fallback": "Environment-Fallback wird verwendet",
+	"Company description is available from bootstrap state.": "Die Unternehmensbeschreibung ist im Bootstrap-Status verfügbar."
+}

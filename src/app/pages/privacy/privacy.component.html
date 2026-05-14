@@ -1,0 +1,40 @@
+<section class="privacy">
+	<div class="privacy__grid" aria-hidden="true"></div>
+
+	<div class="privacy__frame">
+		<header class="privacy__header">
+			<p class="privacy__brand">Future ME</p>
+		</header>
+
+		<div class="privacy__content">
+			<section class="privacy__intro" aria-labelledby="privacy-title">
+				<p class="privacy__eyebrow">Просто і чесно</p>
+				<h1 class="privacy__title" id="privacy-title">Приватність і фото</h1>
+				<p class="privacy__description">
+					Ми використовуємо твоє фото лише для створення образу майбутнього.
+				</p>
+			</section>
+
+			<section class="privacy__cards" aria-label="Короткі правила приватності">
+				@for (card of cards; track card.title) {
+					<article class="privacy__card">
+						<h2 class="privacy__card-title">{{ card.title }}</h2>
+						<p class="privacy__card-text">{{ card.text }}</p>
+					</article>
+				}
+			</section>
+
+			<aside class="privacy__note" aria-label="Уточнення перед запуском">
+				<span class="material-symbols-outlined privacy__note-icon" aria-hidden="true">info</span>
+				<p>
+					Перед запуском реальної генерації потрібно підключити точні правила зберігання, строків видалення та обробки фото.
+				</p>
+			</aside>
+		</div>
+
+		<nav class="privacy__actions" aria-label="Дії сторінки">
+			<a class="privacy__secondary theme-interactive theme-focus" routerLink="/">На головну</a>
+			<a class="privacy__cta theme-interactive theme-focus" routerLink="/start">Зрозуміло</a>
+		</nav>
+	</div>
+</section>

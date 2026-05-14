@@ -1,0 +1,46 @@
+<section class="start">
+	<div class="start__grid" aria-hidden="true"></div>
+
+	<div class="start__frame">
+		<header class="start__header">
+			<p class="start__brand">Future ME</p>
+		</header>
+
+		<div class="start__content">
+			<section class="start__intro" aria-labelledby="start-title">
+				<p class="start__eyebrow">Перший крок</p>
+				<h1 class="start__title" id="start-title">Ти готовий побачити себе в майбутньому?</h1>
+				<p class="start__description">
+					За кілька кроків ти обереш роль, додаси фото та побачиш свій образ у майбутньому України.
+				</p>
+			</section>
+
+			<section class="start__steps" aria-label="Етапи досвіду">
+				@for (step of steps; track step.label) {
+					<article class="start__step">
+						<span class="material-symbols-outlined start__step-icon" aria-hidden="true">
+							{{ step.icon }}
+						</span>
+						<span class="start__step-label">{{ step.label }}</span>
+					</article>
+				}
+			</section>
+
+			<section class="start__trust" aria-label="Підтвердження довіри">
+				<div class="start__trust-main">
+					<span class="material-symbols-outlined start__trust-icon" aria-hidden="true">shield_lock</span>
+					<p>Твоє фото використовується лише для створення результату.</p>
+				</div>
+				<p class="start__note">
+					Результат можна буде зберегти або створити ще раз.
+					<a class="start__privacy-link theme-interactive theme-focus" routerLink="/privacy">Приватність</a>
+				</p>
+			</section>
+		</div>
+
+		<nav class="start__actions" aria-label="Дії сторінки">
+			<a class="start__back theme-interactive theme-focus" routerLink="/">Назад</a>
+			<a class="start__cta theme-interactive theme-focus" routerLink="/photo">Продовжити</a>
+		</nav>
+	</div>
+</section>

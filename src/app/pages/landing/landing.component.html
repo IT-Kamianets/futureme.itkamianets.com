@@ -1,0 +1,80 @@
+<section class="landing">
+	<div class="landing__grid" aria-hidden="true"></div>
+	<div class="landing__glow landing__glow--sky" aria-hidden="true"></div>
+	<div class="landing__glow landing__glow--gold" aria-hidden="true"></div>
+
+	<div class="landing__frame">
+		<div class="landing__brand-block">
+			<p class="landing__subtitle">Платформа, де ти бачиш себе в майбутньому України</p>
+		</div>
+
+		<div class="landing__content">
+			<div class="landing__message">
+				<p class="landing__flow">Фото → Роль → Результат</p>
+				<h1 class="landing__title">Побач себе в майбутньому України</h1>
+				<p class="landing__description">
+					Побач себе в ролі людини, яка змінює країну. Обери роль, завантаж фото та
+					отримай образ себе в майбутньому.
+				</p>
+
+				<div class="landing__actions">
+					<a class="landing__cta theme-interactive theme-focus" routerLink="/start"
+						>Почати</a
+					>
+					<button
+						class="landing__secondary theme-interactive theme-focus"
+						(click)="openIntro()"
+						type="button"
+					>
+						Як це працює
+					</button>
+				</div>
+
+				<p class="landing__privacy">
+					Фото використовується лише для створення результату.
+					<a class="landing__privacy-link theme-interactive theme-focus" routerLink="/privacy">Детальніше</a>
+				</p>
+			</div>
+
+			<aside class="landing__roles" aria-label="Приклади ролей">
+				<p class="landing__roles-label">Обери майбутню роль</p>
+				<div class="landing__chips">
+					@for (role of rolePreview; track role) {
+						<span class="landing__chip">{{ role }}</span>
+					}
+				</div>
+			</aside>
+		</div>
+
+		<p class="landing__footer">Для шкіл, подій, виставок та інтерактивних зон.</p>
+	</div>
+
+	@if (introOpen()) {
+		<div class="landing__modal-backdrop" role="presentation" (click)="closeIntro()">
+			<section
+				class="landing__modal"
+				aria-labelledby="landing-intro-title"
+				role="dialog"
+				aria-modal="true"
+				(click)="$event.stopPropagation()"
+			>
+				<button
+					class="landing__modal-close theme-interactive theme-focus"
+					(click)="closeIntro()"
+					aria-label="Закрити"
+					type="button"
+				>
+					<span aria-hidden="true">×</span>
+				</button>
+
+				<p class="landing__modal-kicker">Коротко</p>
+				<h2 class="landing__modal-title" id="landing-intro-title">Як це працює</h2>
+				<div class="landing__modal-steps">
+					<p>1. Завантаж фото.</p>
+					<p>2. Обери роль майбутнього.</p>
+					<p>3. Отримай персональний результат.</p>
+				</div>
+			</section>
+		</div>
+	}
+</section>
