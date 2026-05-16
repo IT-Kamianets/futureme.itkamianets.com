@@ -36,7 +36,11 @@ export const appConfig: ApplicationConfig = {
 				},
 			},
 		}),
-		provideNgxHttp(),
+		provideNgxHttp({
+			http: {
+				url: environment.apiUrl,
+			},
+		}),
 		provideRouter(routes),
 		provideTranslate({
 			defaultLanguage: environment.defaultLanguage,
