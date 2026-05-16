@@ -17,6 +17,7 @@ export class StartComponent {
 		{ icon: 'photo_camera', label: 'Фото' },
 		{ icon: 'person', label: 'Роль' },
 		{ icon: 'landscape', label: 'Сцена' },
+		{ icon: 'psychology', label: 'Модель' },
 		{ icon: 'auto_awesome', label: 'Результат' },
 	];
 }

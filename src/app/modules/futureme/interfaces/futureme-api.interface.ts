@@ -6,6 +6,7 @@ export interface FutureMeGenerateRequest {
 	scene: string;
 	style: string;
 	customIdea?: string;
+	imageModel?: string;
 }
 
 export interface FutureMeGenerateResponse {
@@ -18,4 +19,9 @@ export interface FutureMeResultResponse {
 	status: FutureMeResultStatus;
 	imageUrl?: string;
 	message?: string;
+	role?: string;
+	scene?: string;
+	style?: string;
+	customIdea?: string;
+	imageModel?: string;
 }

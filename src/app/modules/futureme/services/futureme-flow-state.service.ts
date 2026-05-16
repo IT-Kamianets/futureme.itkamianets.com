@@ -7,6 +7,16 @@ interface FutureMeStoredFlowState {
 	role?: string;
 	scene?: string;
 	style?: string;
+	customIdea?: string;
+	imageModel?: string;
+}
+
+export interface FutureMeFlowSnapshot {
+	readonly role: string;
+	readonly scene: string;
+	readonly style: string;
+	readonly customIdea: string;
+	readonly imageModel: string;
 }
 
 @Injectable({
@@ -22,6 +32,8 @@ export class FutureMeFlowStateService {
 	private readonly role = signal(this.storedState.role ?? '');
 	private readonly scene = signal(this.storedState.scene ?? '');
 	private readonly style = signal(this.storedState.style ?? '');
+	private readonly customIdea = signal(this.storedState.customIdea ?? '');
+	private readonly imageModel = signal(this.storedState.imageModel ?? '');
 
 	setPhoto(photo: string | null) {
 		this.photo.set(photo);
@@ -43,13 +55,24 @@ export class FutureMeFlowStateService {
 		this.persist();
 	}
 
-	createGenerateRequest(customIdea?: string): FutureMeGenerateRequest | null {
+	setCustomIdea(customIdea: string) {
+		this.customIdea.set(customIdea.trim());
+		this.persist();
+	}
+
+	setImageModel(imageModel: string) {
+		this.imageModel.set(imageModel.trim());
+		this.persist();
+	}
+
+	createGenerateRequest(): FutureMeGenerateRequest | null {
 		const photo = this.photo();
 		const role = this.role();
 		const scene = this.scene();
 		const style = this.style();
+		const imageModel = this.imageModel();
 
-		if (!photo || !role || !scene || !style) {
+		if (!photo || !role || !scene || !style || !imageModel) {
 			return null;
 		}
 
@@ -58,7 +81,18 @@ export class FutureMeFlowStateService {
 			role,
 			scene,
 			style,
-			...(customIdea !== undefined ? { customIdea } : {}),
+			imageModel,
+			...(this.customIdea() ? { customIdea: this.customIdea() } : {}),
+		};
+	}
+
+	getSnapshot(): FutureMeFlowSnapshot {
+		return {
+			role: this.role(),
+			scene: this.scene(),
+			style: this.style(),
+			customIdea: this.customIdea(),
+			imageModel: this.imageModel(),
 		};
 	}
 
@@ -72,6 +106,8 @@ export class FutureMeFlowStateService {
 			...(this.role() ? { role: this.role() } : {}),
 			...(this.scene() ? { scene: this.scene() } : {}),
 			...(this.style() ? { style: this.style() } : {}),
+			...(this.customIdea() ? { customIdea: this.customIdea() } : {}),
+			...(this.imageModel() ? { imageModel: this.imageModel() } : {}),
 		};
 
 		this.doc.defaultView?.sessionStorage.setItem(this.storageKey, JSON.stringify(state));
@@ -96,6 +132,8 @@ export class FutureMeFlowStateService {
 				...(typeof state.role === 'string' ? { role: state.role } : {}),
 				...(typeof state.scene === 'string' ? { scene: state.scene } : {}),
 				...(typeof state.style === 'string' ? { style: state.style } : {}),
+				...(typeof state.customIdea === 'string' ? { customIdea: state.customIdea } : {}),
+				...(typeof state.imageModel === 'string' ? { imageModel: state.imageModel } : {}),
 			};
 		} catch {
 			return {};

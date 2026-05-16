@@ -35,21 +35,16 @@
 	max-width: min(var(--container), 72rem);
 	margin: 0 auto;
 	padding: clamp(1rem, 2vw, 1.5rem);
-	grid-template-rows: auto minmax(0, 1fr) auto;
+	grid-template-rows: minmax(0, 1fr) auto;
 	gap: clamp(0.8rem, 2vh, 1.2rem);
 }
 
-.photo__brand,
 .photo__description,
 .photo__preview-label,
 .photo__preview-name,
 .photo__trust p,
 .photo__feedback {
 	margin: 0;
-}
-
-.photo__brand {
-	color: var(--c-text-strong);
 }
 
 .photo__content {

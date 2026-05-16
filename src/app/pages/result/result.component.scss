@@ -31,11 +31,10 @@
 	max-width: min(var(--container), 78rem);
 	margin: 0 auto;
 	padding: clamp(1rem, 2vw, 1.5rem);
-	grid-template-rows: auto minmax(0, 1fr) auto auto;
+	grid-template-rows: minmax(0, 1fr) auto auto;
 	gap: clamp(0.7rem, 1.6vh, 0.95rem);
 }
 
-.result__brand,
 .result__description,
 .result__role-label,
 .result__quote,
@@ -46,7 +45,6 @@
 	margin: 0;
 }
 
-.result__brand,
 .result__title,
 .result__role-title {
 	color: var(--c-text-strong);
@@ -312,7 +310,7 @@
 
 	.result__frame {
 		padding: 1rem;
-		grid-template-rows: auto minmax(0, 1fr) auto auto;
+		grid-template-rows: minmax(0, 1fr) auto auto;
 	}
 
 	.result__title {

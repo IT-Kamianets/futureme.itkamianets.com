@@ -1,0 +1,51 @@
+<section class="model">
+	<div class="model__grid" aria-hidden="true"></div>
+
+	<div class="model__frame">
+		<div class="model__content">
+			<section class="model__intro" aria-labelledby="model-title">
+				<h1 class="model__title" id="model-title">Обери модель зображення</h1>
+				<p class="model__description">
+					Цей вибір буде передано на бекенд разом із фото, роллю, сценою, стилем та ідеєю.
+				</p>
+			</section>
+
+			<section class="model__options" aria-label="Моделі OpenAI для зображень">
+				@for (model of imageModels; track model.id) {
+					<button
+						class="model__option theme-interactive theme-focus"
+						[class.model__option--selected]="selectedModel() === model.id"
+						type="button"
+						[attr.aria-pressed]="selectedModel() === model.id"
+						(click)="selectModel(model.id)"
+					>
+						<span class="model__option-main">
+							<span class="model__option-title">{{ model.name }}</span>
+							<span class="model__option-id">{{ model.id }}</span>
+							<span class="model__option-description">{{ model.description }}</span>
+						</span>
+						<span class="model__badge" [class.model__badge--deprecated]="model.deprecated">
+							{{ model.badge }}
+						</span>
+					</button>
+				}
+			</section>
+		</div>
+
+		<nav class="model__actions" aria-label="Дії сторінки">
+			<a class="model__back theme-interactive theme-focus" routerLink="/custom">Назад</a>
+			<button
+				class="model__cta theme-interactive theme-focus"
+				type="button"
+				[disabled]="submitting()"
+				(click)="generate()"
+			>
+				@if (submitting()) {
+					Надсилаємо...
+				} @else {
+					Створити результат
+				}
+			</button>
+		</nav>
+	</div>
+</section>

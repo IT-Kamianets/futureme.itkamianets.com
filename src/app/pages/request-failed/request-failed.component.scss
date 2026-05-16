@@ -35,18 +35,16 @@
 	max-width: min(var(--container), 62rem);
 	margin: 0 auto;
 	padding: clamp(1rem, 2vw, 1.5rem);
-	grid-template-rows: auto minmax(0, 1fr) auto;
+	grid-template-rows: minmax(0, 1fr) auto;
 	gap: clamp(0.8rem, 2vh, 1.15rem);
 }
 
-.request-failed__brand,
 .request-failed__eyebrow,
 .request-failed__description,
 .request-failed__note p {
 	margin: 0;
 }
 
-.request-failed__brand,
 .request-failed__title {
 	color: var(--c-text-strong);
 }

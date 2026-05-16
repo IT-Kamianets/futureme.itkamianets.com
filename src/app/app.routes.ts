@@ -103,6 +103,19 @@ export const routes: Routes = [
 			import('./pages/custom/custom.component').then((m) => m.CustomComponent),
 	},
 	{
+		path: 'model',
+		data: {
+			meta: {
+				title: 'Обери модель зображення | Future ME',
+				description:
+					'Обери OpenAI image model для створення майбутнього результату Future ME перед генерацією.',
+				titleSuffix: '',
+			},
+		},
+		loadComponent: () =>
+			import('./pages/model/model.component').then((m) => m.ModelComponent),
+	},
+	{
 		path: 'request-failed',
 		data: {
 			meta: {

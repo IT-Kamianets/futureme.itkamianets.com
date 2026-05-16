@@ -35,18 +35,13 @@
 	max-width: min(var(--container), 76rem);
 	margin: 0 auto;
 	padding: clamp(1rem, 2vw, 1.5rem);
-	grid-template-rows: auto minmax(0, 1fr) auto;
+	grid-template-rows: minmax(0, 1fr) auto;
 	gap: clamp(0.8rem, 2vh, 1rem);
 }
 
-.scene__brand,
 .scene__description,
 .scene__custom-counter {
 	margin: 0;
-}
-
-.scene__brand {
-	color: var(--c-text-strong);
 }
 
 .scene__content {

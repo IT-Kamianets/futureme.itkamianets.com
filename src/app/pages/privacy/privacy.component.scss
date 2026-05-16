@@ -35,20 +35,15 @@
 	max-width: min(var(--container), 72rem);
 	margin: 0 auto;
 	padding: clamp(1rem, 2vw, 1.5rem);
-	grid-template-rows: auto minmax(0, 1fr) auto;
+	grid-template-rows: minmax(0, 1fr) auto;
 	gap: clamp(0.8rem, 2vh, 1.15rem);
 }
 
-.privacy__brand,
 .privacy__eyebrow,
 .privacy__description,
 .privacy__card-text,
 .privacy__note p {
 	margin: 0;
-}
-
-.privacy__brand {
-	color: var(--c-text-strong);
 }
 
 .privacy__content {

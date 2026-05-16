@@ -4,13 +4,8 @@
 	<div class="landing__glow landing__glow--gold" aria-hidden="true"></div>
 
 	<div class="landing__frame">
-		<div class="landing__brand-block">
-			<p class="landing__subtitle">Платформа, де ти бачиш себе в майбутньому України</p>
-		</div>
-
 		<div class="landing__content">
 			<div class="landing__message">
-				<p class="landing__flow">Фото → Роль → Результат</p>
 				<h1 class="landing__title">Побач себе в майбутньому України</h1>
 				<p class="landing__description">
 					Побач себе в ролі людини, яка змінює країну. Обери роль, завантаж фото та
@@ -36,17 +31,22 @@
 				</p>
 			</div>
 
-			<aside class="landing__roles" aria-label="Приклади ролей">
-				<p class="landing__roles-label">Обери майбутню роль</p>
-				<div class="landing__chips">
-					@for (role of rolePreview; track role) {
-						<span class="landing__chip">{{ role }}</span>
-					}
-				</div>
-			</aside>
-		</div>
+			<div class="landing__side">
+				<aside class="landing__roles" aria-label="Приклади ролей">
+					<p class="landing__roles-label">Обери майбутню роль</p>
+					<div class="landing__chips">
+						@for (role of rolePreview; track role) {
+							<span class="landing__chip">{{ role }}</span>
+						}
+					</div>
+				</aside>
 
-		<p class="landing__footer">Для шкіл, подій, виставок та інтерактивних зон.</p>
+				<section class="landing__process" aria-label="Про Future ME">
+					<p class="landing__subtitle">Платформа, де ти бачиш себе в майбутньому України</p>
+					<p class="landing__flow">Фото → Роль → Результат</p>
+				</section>
+			</div>
+		</div>
 	</div>
 
 	@if (introOpen()) {

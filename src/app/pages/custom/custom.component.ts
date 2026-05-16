@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
-import { FutureMeApiService } from '../../modules/futureme/services/futureme-api.service';
 import { FutureMeFlowStateService } from '../../modules/futureme/services/futureme-flow-state.service';
 
 const CUSTOM_IDEA_LIMIT = 200;
@@ -13,7 +11,6 @@ const CUSTOM_IDEA_LIMIT = 200;
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CustomComponent {
-	private readonly futureMeApi = inject(FutureMeApiService);
 	private readonly futureMeFlowState = inject(FutureMeFlowStateService);
 	private readonly router = inject(Router);
 
@@ -44,26 +41,11 @@ export class CustomComponent {
 		}
 
 		const customIdea = includeCustomIdea ? this.customIdea().trim() : undefined;
-		const request = this.futureMeFlowState.createGenerateRequest(customIdea || undefined);
-
-		if (!request) {
-			await this.router.navigate(['/request-failed']);
-			return;
-		}
-
+		this.futureMeFlowState.setCustomIdea(customIdea || '');
 		this.submitting.set(true);
 
 		try {
-			const response = await firstValueFrom(this.futureMeApi.generate(request));
-
-			if (!response.resultId || response.status === 'failed') {
-				await this.router.navigate(['/request-failed']);
-				return;
-			}
-
-			await this.router.navigate(['/result', response.resultId]);
-		} catch {
-			await this.router.navigate(['/request-failed']);
+			await this.router.navigate(['/model']);
 		} finally {
 			this.submitting.set(false);
 		}

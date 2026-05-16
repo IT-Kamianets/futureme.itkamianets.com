@@ -22,6 +22,7 @@ export class FutureMeApiService {
 				scene: data.scene,
 				style: data.style,
 				...(data.customIdea ? { customIdea: data.customIdea } : {}),
+				...(data.imageModel ? { imageModel: data.imageModel } : {}),
 			},
 		) as Observable<FutureMeGenerateResponse>;
 	}
